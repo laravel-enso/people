@@ -15,7 +15,7 @@ class Store extends Controller
     {
         $this->authorize('store', [$person, $request->get('companies')]);
 
-        $person->fill($request->validatedExcept('companies', 'company'))->save();
+        $person->fill($request->safe()->except('companies', 'company'))->save();
 
         $person->syncCompanies(
             $request->get('companies'),

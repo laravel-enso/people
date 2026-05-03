@@ -5,12 +5,9 @@ namespace LaravelEnso\People\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rule;
-use LaravelEnso\Helpers\Traits\FiltersRequest;
 
 class ValidatePerson extends FormRequest
 {
-    use FiltersRequest;
-
     public function authorize()
     {
         return $this->emailUnchagedForUser();

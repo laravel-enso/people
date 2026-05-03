@@ -15,7 +15,7 @@ class Update extends Controller
     {
         $this->authorize('update', [$person, $request->get('companies')]);
 
-        tap($person)->update($request->validatedExcept('companies', 'company'))
+        tap($person)->update($request->safe()->except('companies', 'company'))
             ->syncCompanies(
                 $request->get('companies'),
                 $request->get('company')
